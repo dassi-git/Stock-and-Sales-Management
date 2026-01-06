@@ -1,0 +1,67 @@
+<div class="container">
+  <h1>מערכת ניהול מלאי</h1>
+
+  <!-- כפתור סינון -->
+  <div class="filter-section">
+    <button 
+      class="filter-btn" 
+      (click)="toggleLowStockFilter()"
+      [class.active]="showLowStockOnly">
+      {{ showLowStockOnly ? 'הצג את כל המוצרים' : 'הצג מוצרים בחוסר' }}
+    </button>
+  </div>
+
+  <!-- הודעת שגיאה -->
+  <div *ngIf="error" class="error-message">
+    {{ error }}
+  </div>
+
+  <!-- הודעת טעינה -->
+  <div *ngIf="loading" class="loading">
+    טוען נתונים...
+  </div>
+
+  <!-- טבלת מוצרים -->
+  <div *ngIf="!loading && !error" class="table-container">
+    <table class="products-table">
+      <thead>
+        <tr>
+          <th>מזהה</th>
+          <th>שם המוצר</th>
+          <th>קטגוריה</th>
+          <th>מחיר</th>
+          <th>כמות במלאי</th>
+          <th>סטטוס</th>
+          <th>פעולות</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let product of displayedProducts" 
+            [ngClass]="getStockClass(product.stockQuantity)">
+          <td>{{ product.id }}</td>
+          <td>{{ product.name }}</td>
+          <td>{{ product.category }}</td>
+          <td>{{ product.price | currency:'ILS':'symbol':'1.2-2' }}</td>
+          <td class="stock-quantity">{{ product.stockQuantity }}</td>
+          <td>
+            <span class="status-badge" [class.inactive]="!product.isActive">
+              {{ product.isActive ? 'פעיל' : 'לא פעיל' }}
+            </span>
+          </td>
+          <td>
+            <button 
+              class="sell-btn" 
+              (click)="sellUnit(product)"
+              [disabled]="!canSell(product)">
+              מכור יחידה אחת
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div *ngIf="displayedProducts.length === 0" class="no-products">
+      אין מוצרים להצגה
+    </div>
+  </div>
+</div>
