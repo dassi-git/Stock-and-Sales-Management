@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ProductService } from '../services/product.service';
 import { Product } from '../models/product.model';
@@ -17,7 +17,10 @@ export class ProductsComponent implements OnInit {
   loading: boolean = false;
   error: string = '';
 
-  constructor(private productService: ProductService) { }
+  constructor(
+    private productService: ProductService,
+    private cdr: ChangeDetectorRef
+  ) { }
 
   ngOnInit(): void {
     this.loadProducts();
@@ -31,11 +34,13 @@ export class ProductsComponent implements OnInit {
         this.products = data;
         this.applyFilter();
         this.loading = false;
+        this.cdr.detectChanges();
       },
       error: (err) => {
         this.error = 'שגיאה בטעינת המוצרים. אנא בדוק את החיבור לשרת.';
         console.error('Error loading products:', err);
         this.loading = false;
+        this.cdr.detectChanges();
       }
     });
   }
