@@ -2,6 +2,8 @@
 
 A small full-stack inventory app: a catalog of active products, a low-stock alert list, and recording a sale that reduces the stock.
 
+![The product catalog: low-stock quantities are shown in orange, with a sell button for each product](docs/products.png)
+
 ## Features
 
 - List active products, and view a single product
